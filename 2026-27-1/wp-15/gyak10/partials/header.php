@@ -7,12 +7,15 @@
 </head>
 <body>
   <header>
-    <h1>Hello <?= $user?->name ?? "Guest" ?></h1>
+    <h1>Hello <?= $_SESSION["user"]?->name ?? "Guest" ?></h1>
     <nav>
       <?php $currentPage = basename($_SERVER["SCRIPT_NAME"]); ?>
       <a href="index.php" <?= $currentPage === "index.php" ? 'class="active"' : "" ?>>Courses</a>
       <a href="new-course.php" <?= $currentPage === "new-course.php" ? 'class="active"' : "" ?>>New course</a>
     </nav>
-    <a href="login.php"><button type="button">Log in</button></a>
-    <?php /* <a href="logout.php"><button type="button">Log out</button></a> */ ?>
+    <?php if (isset($_SESSION["user"])): ?>
+      <a href="logout.php"><button type="button">Log out</button></a>
+    <?php else: ?>
+      <a href="login.php"><button type="button">Log in</button></a>
+    <?php endif; ?>
   </header>

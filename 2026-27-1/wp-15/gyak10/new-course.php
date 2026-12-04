@@ -1,10 +1,6 @@
 <?php
 include("includes/init.php");
 
-$inputs = [];
-$errors = [];
-$messages = [];
-
 // Sanitize
 if (
   isset($_POST["course_name"]) && 
@@ -76,12 +72,6 @@ if (
   </label>
   <button type="submit">Create</button>
 </form>
-<?php foreach($errors as $error): ?>
-  <div class="error"><?= $error ?></div>
-<?php endforeach; ?>
 
-<?php foreach($messages as $message): ?>
-  <div class="message"><?= $message ?></div>
-<?php endforeach; ?>
-
+<?php include("partials/messages.php"); ?>
 <?php include("partials/footer.php"); ?>

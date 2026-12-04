@@ -21,8 +21,6 @@ foreach($completedCourses as $completedCourse) {
   $course->isCompleted = true;
 }
 
-$inputs = [];
-
 if (isset($_GET["search"])) {
   $inputs["search"] = htmlspecialchars($_GET["search"]);
 }
