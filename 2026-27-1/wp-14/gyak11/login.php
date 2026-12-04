@@ -2,6 +2,27 @@
 
 include("utils/init.php");
 
+if (keys_exist($_POST, ["email", "password"])) {
+  $inputs["email"] = trim($_POST["email"]);
+  $inputs["password"] = $_POST["password"]; 
+}
+
+if (keys_exist($inputs, ["email", "password"])) {
+  $statement = $database->prepare("SELECT * FROM `users` WHERE `email` = :email");
+  $statement->execute(["email" => $inputs["email"]]);
+  $foundUsers = $statement->fetchAll(PDO::FETCH_CLASS, "User");
+  $user = $foundUsers[0] ?? NULL;
+
+  if (is_null($user) || !password_verify($inputs["password"], $user->password)) {
+    $errors[] = "Invalid username or password";
+  }
+
+  if (count($errors) === 0) {
+    $_SESSION["user"] = $user;
+    redirect("index.php");
+  }
+}
+
 ?>
 <?php include(ROOT . "/partials/header.php"); ?>
 
@@ -16,4 +37,5 @@ include("utils/init.php");
   <button type="submit">Log in</button>
 </form>
 
+<?php include(ROOT . "/partials/messages.php"); ?>
 <?php include(ROOT . "/partials/footer.php");

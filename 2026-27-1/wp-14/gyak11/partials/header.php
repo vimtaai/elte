@@ -6,15 +6,19 @@
 
 <body>
   <nav class="menubar">
-    <a href="index.php" class="<?= $page === "index.php" ? "active" : "" ?>">Transactions</a>
-    <a href="data-entry.php" class="<?= $page === "data-entry.php" ? "active" : "" ?>">Data entry</a>
+    <?php if (is_logged_in()): ?>
+      <a href="index.php" class="<?= $page === "index.php" ? "active" : "" ?>">Transactions</a>
+      <a href="data-entry.php" class="<?= $page === "data-entry.php" ? "active" : "" ?>">Data entry</a>
+    <?php endif; ?>
 
-    <!--
     <div class="user-menu">
-      <span>Logged in as <strong>User</strong></span>
-      <a href="login.php">Logout</a>
+      <?php if (is_logged_in()): ?>
+        <span>Logged in as <strong><?= $_SESSION["user"]->name ?></strong></span>
+        <a href="logout.php">Logout</a>
+      <?php else: ?>
+        <a href="login.php">Login</a>
+      <?php endif; ?>
     </div>
-    -->
 
   </nav>
 

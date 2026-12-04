@@ -1,6 +1,7 @@
 <?php
 
 include("utils/init.php");
+require_role("admin");
 header("Content-Type: text/plain");
 
 // Credit Cards table

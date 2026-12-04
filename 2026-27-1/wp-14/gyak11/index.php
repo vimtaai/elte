@@ -1,6 +1,7 @@
 <?php
 
 include("utils/init.php");
+require_logged_in();
 
 $creditCards = $database
   ->query("SELECT * FROM `creditcards`;")
@@ -33,18 +34,6 @@ if (isset($inputs["creditcard_id"])) {
   </select>
   <button type="submit">Search</button>
 </form>
-
-<?php if (isset($inputs["creditCardNumber"])): ?>
-  <?php if (count($errors)): ?>
-  <ul>
-    <?php foreach ($errors as $error) : ?>
-    <li class="error"><?= $error ?></li>
-    <?php endforeach; ?>
-  </ul>
-  <?php else: ?>
-  <div class="success">Credit card number valid</div>
-  <?php endif; ?>
-<?php endif; ?>
 
 <?php if (isset($transactions)): ?>
   <h2>Transactions</h2>

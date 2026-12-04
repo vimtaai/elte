@@ -1,6 +1,7 @@
 <?php
 
 include("utils/init.php");
+require_logged_in();
 
 if (isset($_POST["action"])) {
   $inputs["action"] = $_POST["action"];
@@ -20,7 +21,8 @@ if (keys_exist($_POST, ["creditcard_id", "vendor", "amount", "currency"])) {
 
 if ( 
   keys_exist($inputs, ["action", "cardnumber", "name"]) &&
-  $inputs["action"] === "new-card" 
+  $inputs["action"] === "new-card" &&
+  has_role("admin")
 ) {
   if (!preg_match("/^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{4}$/", $inputs["cardnumber"])) {
     $errors[] = "Credit card number may only contain numbers and the '-' symbol";
@@ -123,6 +125,7 @@ if (
   </div>
 </form>
 
+<?php if (has_role("admin")): ?>
 <h2>New credit card</h2>
 
 <form action="data-entry.php" method="post">
@@ -135,20 +138,7 @@ if (
   </label>
   <button type="submit">Add credit card</button>
 </form>
-
-<?php if (count($errors)): ?>
-  <ul>
-    <?php foreach ($errors as $error) : ?>
-    <li class="error"><?= $error ?></li>
-    <?php endforeach; ?>
-  </ul>
-<?php endif; ?>
-<?php if (count($messages)): ?>
-  <ul>
-    <?php foreach ($messages as $message) : ?>
-    <li class="success"><?= $message ?></li>
-    <?php endforeach; ?>
-  </ul>
 <?php endif; ?>
 
+<?php include(ROOT . "/partials/messages.php"); ?>
 <?php include(ROOT . "/partials/footer.php");
