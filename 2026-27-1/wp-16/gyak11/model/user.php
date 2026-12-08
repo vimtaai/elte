@@ -6,10 +6,17 @@ class User {
   public $name;
 
   private $passwordHash = null;
+  private $permissionList = [];
 
   public $password {
     set($value) {
       $this->passwordHash = $value;
+    }
+  }
+
+  public $permissions {
+    set($value) {
+      $this->permissionList = explode(",", $value);
     }
   }
 
@@ -25,5 +32,9 @@ class User {
 
   public function verifyPassword($password) {
     return $this->passwordHash !== null && password_verify($password, $this->passwordHash);
+  }
+
+  public function hasPermission($permission) {
+    return in_array($permission, $this->permissionList);
   }
 }

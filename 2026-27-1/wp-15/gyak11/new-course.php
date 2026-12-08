@@ -1,6 +1,11 @@
 <?php
 include("includes/init.php");
 
+if (!user_has_role(["admin"])) {
+  $_SESSION["errors"][] = "Permission denied.";
+  redirect("index.php");
+}
+
 // Sanitize
 if (
   isset($_POST["course_name"]) && 

@@ -2,6 +2,10 @@
 
 include("utils/init.php");
 
+if (!has_permission("view_post")) {
+  redirect("index.php");
+}
+
 // Check if we have the post id
 if (isset($_GET["post"])) {
   $inputs["post"] = (int)$_GET["post"];

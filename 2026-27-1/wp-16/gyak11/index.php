@@ -20,24 +20,23 @@ if (isset($inputs["search"])) {
 }
 
 $title = "Board";
-
-include(ROOT . "/partials/header.php");
 ?>
+<?php include(ROOT . "/partials/header.php"); ?>
 
-  <?php include(ROOT . "/partials/messages.php"); ?>
+<form action="index.php" method="get" class="search">
+  <input type="text" name="search" value="<?= $inputs["search"] ?? "" ?>">
+  <button type="submit">Search</button>
+</form>
 
-  <form action="index.php" method="get" class="search">
-    <input type="text" name="search" value="<?= $inputs["search"] ?? "" ?>">
-    <button type="submit">Search</button>
-  </form>
+<?php include(ROOT . "/partials/messages.php"); ?>
 
-  <?php foreach ($filteredPosts as $post): ?>
-  <a href="post.php?post=<?= $post->id ?>">
-    <article>
-      <h2><?= $post->title ?></h2>
-      <p><?= $post->text ?></p>
-    </article>
-  </a>
-  <?php endforeach; ?>
+<?php foreach ($filteredPosts as $post): ?>
+<a href="post.php?post=<?= $post->id ?>">
+  <article>
+    <h2><?= $post->title ?></h2>
+    <p><?= $post->text ?></p>
+  </article>
+</a>
+<?php endforeach; ?>
 
 <?php include(ROOT . "/partials/footer.php"); ?>

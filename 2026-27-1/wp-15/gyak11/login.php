@@ -19,7 +19,7 @@ if (isset($inputs["email"]) && isset($inputs["password"])) {
 
   if (count($errors) === 0) {
     $_SESSION["user"] = $user;
-    header("Location: index.php");
+    redirect("index.php");
   }
 }
 

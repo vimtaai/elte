@@ -8,10 +8,16 @@
 <body>
   <nav class="menubar">
     <a href="index.php" class="<?= $page === "index.php" ? "active" : "" ?>">Board</a>
-    <a href="new-post.php" class="<?= $page === "new-post.php" ? "active" : "" ?>">New post</a>
+    <?php if (has_permission("new_post")): ?>
+      <a href="new-post.php" class="<?= $page === "new-post.php" ? "active" : "" ?>">New post</a>
+    <?php endif; ?>
 
     <div class="user-menu">
-      <a href="login.php" class="<?= $page === "login.php" ? "active" : "" ?>">Login</a>
+      <?php if (is_logged_in()): ?>
+        <a href="logout.php">Logout</a>
+      <?php else: ?>
+        <a href="login.php" class="<?= $page === "login.php" ? "active" : "" ?>">Login</a>
+      <?php endif; ?>
     </div>
   </nav>
 

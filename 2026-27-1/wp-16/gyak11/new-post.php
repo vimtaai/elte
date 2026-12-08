@@ -2,6 +2,11 @@
 
 include("utils/init.php");
 
+if (!has_permission("new_post")) {
+  $_SESSION["errors"][] = "Permission denied.";
+  redirect("index.php");
+}
+
 if (array_all_keys_exist(["title", "content"], $_POST)) {
   $inputs["title"] = htmlspecialchars($_POST["title"]);
   $inputs["content"] = htmlspecialchars($_POST["content"]);
@@ -30,17 +35,17 @@ if (array_all_keys_exist(["title", "content"], $_POST)) {
 }
 
 $title = "New post";
-
-include(ROOT . "/partials/header.php");
 ?>
 
-  <form action="new-post.php" method="post">
-    <label for="title">Title</label>
-    <input type="text" id="title" name="title" value="<?= $inputs["title"] ?? "" ?>">
-    <label for="content">Content</label>
-    <textarea id="content" name="content"><?= $inputs["content"] ?? "" ?></textarea>
-    <button type="submit">Send</button>
-  </form>
+<?php include(ROOT . "/partials/header.php"); ?>
+
+<form action="new-post.php" method="post">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" value="<?= $inputs["title"] ?? "" ?>">
+  <label for="content">Content</label>
+  <textarea id="content" name="content"><?= $inputs["content"] ?? "" ?></textarea>
+  <button type="submit">Send</button>
+</form>
 
 <?php include(ROOT . "/partials/messages.php"); ?>
 <?php include(ROOT . "/partials/footer.php"); ?>

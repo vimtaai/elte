@@ -20,12 +20,14 @@ $database->query("CREATE TABLE `users` (
   `id`       INTEGER PRIMARY KEY AUTOINCREMENT,
   `name`     TEXT,
   `email`    TEXT UNIQUE,
-  `password` TEXT
+  `password` TEXT,
+  `role`     TEXT DEFAULT 'student'
 )");
 $database->query("INSERT INTO `users`
-  (`name`, `email`, `password`) VALUES 
-  ('Joe', 'joe@example.com', '" . password_hash("joepass", PASSWORD_DEFAULT) . "'), 
-  ('Jean', 'jean@example.com', '" . password_hash("jeanpass", PASSWORD_DEFAULT) . "')  
+  (`name`, `email`, `password`, `role`) VALUES 
+  ('Admin', 'admin@example.com', '" . password_hash("adminpass", PASSWORD_DEFAULT) . "', 'admin'),
+  ('Joe', 'joe@example.com', '" . password_hash("joepass", PASSWORD_DEFAULT) . "', 'student'), 
+  ('Jean', 'jean@example.com', '" . password_hash("jeanpass", PASSWORD_DEFAULT) . "', 'student')  
 ");
 
 $database->query("DROP TABLE `course_completion`");
@@ -34,5 +36,7 @@ $database->query("CREATE TABLE `course_completion` (
   `course_id` INTEGER
 )");
 $database->query("INSERT INTO `course_completion`
-  (`user_id`, `course_id`) VALUES (1, 1)  
+  (`user_id`, `course_id`) VALUES 
+    (2, 1),
+    (3, 2) 
 ");
