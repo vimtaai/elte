@@ -35,3 +35,11 @@ function require_role($role) {
     redirect("index.php");
   }
 }
+
+function get_json_request_body() {
+  return json_decode(file_get_contents('php://input'), TRUE);
+}
+
+function write_json_response_body($data) {
+  print(json_encode($data));
+} 

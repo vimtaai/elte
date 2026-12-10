@@ -79,6 +79,15 @@ form {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
+form.inline {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  margin: 0;
+  display: inline;
+  background: none;
+}
+
 /* A group of fields that always sits on its own line */
 .form-row {
   display: flex;
@@ -125,6 +134,10 @@ select:focus {
   outline: none;
   border-color: #1a3a5c;
   box-shadow: 0 0 0 2px rgba(26, 58, 92, 0.2);
+}
+
+input[type="hidden"] {
+  display: none;
 }
 
 /* Login form: narrow, centered, fields stacked */

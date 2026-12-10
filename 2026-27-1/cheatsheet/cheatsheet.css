@@ -1,0 +1,160 @@
+/* Compact two-column layout for the HTML export, also used for printing */
+
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+:root {
+  --text: #1f2328;
+  --muted: #57606a;
+  --accent: #0b5cad;
+  --border: #d0d7de;
+  --code-background: #f6f8fa;
+}
+
+html {
+  font-size: 9pt;
+  background: #fff;
+}
+
+body {
+  max-width: none;
+  margin: 0;
+  padding: 6mm 8mm;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.3;
+  column-count: 2;
+  column-gap: 8mm;
+  column-rule: 1px solid var(--border);
+}
+
+/* Title spans both columns */
+h1 {
+  column-span: all;
+  margin: 0 0 3mm;
+  padding-bottom: 1mm;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 3mm 0 1mm;
+  padding-bottom: 0.5mm;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+h3 {
+  margin: 2mm 0 0.5mm;
+  font-size: 1rem;
+}
+
+h4 {
+  margin: 1.5mm 0 0.5mm;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Keep headings with the content that follows */
+h1,
+h2,
+h3,
+h4 {
+  break-after: avoid;
+}
+
+p {
+  margin: 0.8mm 0;
+}
+
+ul,
+ol {
+  margin: 0.8mm 0;
+  padding-left: 4.5mm;
+}
+
+li {
+  margin: 0;
+}
+
+li > ul,
+li > ol {
+  margin: 0;
+}
+
+/* Inline code */
+code {
+  padding: 0 1mm;
+  border-radius: 2px;
+  background: var(--code-background);
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks */
+div.sourceCode,
+pre {
+  margin: 1mm 0;
+  break-inside: avoid;
+}
+
+pre {
+  padding: 1.5mm 2mm;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--code-background);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.78rem;
+}
+
+/* Pandoc adds line anchors to highlighted code, hide them */
+pre > code.sourceCode > span > a:first-child {
+  display: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+hr {
+  margin: 2mm 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Screen only: start section 5 in the second column (matches the heading id, update it if the heading is renamed) */
+@media screen and (min-width: 801px) {
+  [id="5-auth-sessions-roles"] {
+    break-before: column;
+  }
+}
+
+/* Narrow screens: a single column */
+@media (max-width: 800px) {
+  body {
+    column-count: 1;
+  }
+}
+
+@media print {
+  html {
+    font-size: 8pt;
+  }
+
+  body {
+    padding: 0;
+    column-count: 2;
+  }
+}

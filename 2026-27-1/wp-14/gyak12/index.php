@@ -26,7 +26,7 @@ if (isset($inputs["creditcard_id"])) {
     <?php foreach ($creditCards as $creditCard): ?>
       <option 
         value="<?= $creditCard->id ?>"
-        <?= ($inputs["creditCardNumber"] ?? "") === $creditCard->cardnumber ? "selected" : "" ?>
+        <?= ($inputs["creditcard_id"] ?? NULL) === (int)$creditCard->id ? "selected" : "" ?>
       >
         <?= $creditCard->cardnumber ?>
       </option>
@@ -49,7 +49,11 @@ if (isset($inputs["creditcard_id"])) {
       <td><?= $transaction->getAmount() ?></td>
       <td>
         <button class="icon" aria-label="Edit">✏️</button>
-        <button class="icon" aria-label="Delete">🗑️</button>
+        <!-- <form class="inline" method="post" action="delete-transaction.php?creditcard=<?= $inputs["creditcard_id"] ?>">
+          <input type="hidden" name="id" value="<?= $transaction->id ?>">
+          <button type="submit" class="icon" aria-label="Delete">🗑️</button>
+        </form> -->
+        <button type="button" data-action="delete" data-id="<?= $transaction->id ?>" class="icon" aria-label="Delete">🗑️</button>
       </td>
     </tr>
     <?php endforeach; ?>
@@ -58,4 +62,5 @@ if (isset($inputs["creditcard_id"])) {
   <h2>Please select a credit card</h2>
 <?php endif; ?>
 
+<script src="scripts/index.js" type="module"></script>
 <?php include(ROOT . "/partials/footer.php");

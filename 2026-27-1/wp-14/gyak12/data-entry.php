@@ -8,15 +8,15 @@ if (isset($_POST["action"])) {
 }
 
 if (keys_exist($_POST, ["cardnumber", "name"])) {
-  $inputs["cardnumber"] = htmlentities($_POST["cardnumber"]);
-  $inputs["name"] = htmlentities($_POST["name"]);
+  $inputs["cardnumber"] = htmlspecialchars($_POST["cardnumber"]);
+  $inputs["name"] = htmlspecialchars($_POST["name"]);
 }
 
 if (keys_exist($_POST, ["creditcard_id", "vendor", "amount", "currency"])) {
   $inputs["creditcard_id"] = (int)$_POST["creditcard_id"];
-  $inputs["vendor"] = htmlentities($_POST["vendor"]);
+  $inputs["vendor"] = htmlspecialchars($_POST["vendor"]);
   $inputs["amount"] = (int)$_POST["amount"];
-  $inputs["currency"] = htmlentities($_POST["currency"]);
+  $inputs["currency"] = htmlspecialchars($_POST["currency"]);
 }
 
 if ( 

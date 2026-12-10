@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PHP Cheatsheet</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+@page {
+size: A4;
+margin: 8mm;
+}
+:root {
+--text: #1f2328;
+--muted: #57606a;
+--accent: #0b5cad;
+--border: #d0d7de;
+--code-background: #f6f8fa;
+}
+html {
+font-size: 9pt;
+background: #fff;
+}
+body {
+max-width: none;
+margin: 0;
+padding: 6mm 8mm;
+color: var(--text);
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+line-height: 1.3;
+column-count: 2;
+column-gap: 8mm;
+column-rule: 1px solid var(--border);
+}
+
+h1 {
+column-span: all;
+margin: 0 0 3mm;
+padding-bottom: 1mm;
+border-bottom: 2px solid var(--accent);
+font-size: 1.6rem;
+}
+h2 {
+margin: 3mm 0 1mm;
+padding-bottom: 0.5mm;
+border-bottom: 1px solid var(--border);
+color: var(--accent);
+font-size: 1.15rem;
+}
+h3 {
+margin: 2mm 0 0.5mm;
+font-size: 1rem;
+}
+h4 {
+margin: 1.5mm 0 0.5mm;
+color: var(--muted);
+font-size: 0.9rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+break-after: avoid;
+}
+p {
+margin: 0.8mm 0;
+}
+ul,
+ol {
+margin: 0.8mm 0;
+padding-left: 4.5mm;
+}
+li {
+margin: 0;
+}
+li > ul,
+li > ol {
+margin: 0;
+}
+
+code {
+padding: 0 1mm;
+border-radius: 2px;
+background: var(--code-background);
+font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+font-size: 0.85em;
+overflow-wrap: anywhere;
+}
+
+div.sourceCode,
+pre {
+margin: 1mm 0;
+break-inside: avoid;
+}
+pre {
+padding: 1.5mm 2mm;
+border: 1px solid var(--border);
+border-radius: 3px;
+background: var(--code-background);
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+line-height: 1.25;
+}
+pre code {
+padding: 0;
+background: none;
+font-size: 0.78rem;
+}
+
+pre > code.sourceCode > span > a:first-child {
+display: none;
+}
+a {
+color: var(--accent);
+text-decoration: none;
+}
+hr {
+margin: 2mm 0;
+border: 0;
+border-top: 1px solid var(--border);
+}
+
+@media screen and (min-width: 801px) {
+[id="5-auth-sessions-roles"] {
+break-before: column;
+}
+}
+
+@media (max-width: 800px) {
+body {
+column-count: 1;
+}
+}
+@media print {
+html {
+font-size: 8pt;
+}
+body {
+padding: 0;
+column-count: 2;
+}
+}
+</style>
+</head>
+<body>
+<h1 id="php-cheatsheet">PHP Cheatsheet</h1>
+<h2 id="1-logic-first-html-template-last">1. Logic first, HTML template
+last</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="st">&quot;utils/init.php&quot;</span>)<span class="ot">;</span> <span class="co">// global initialization</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>require_logged_in()<span class="ot">;</span>       <span class="co">// login guard before logic and output</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">// READ - VALIDATE - PROCESS</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/partials/header.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">?&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>...<span class="cn">HTML</span> with <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$value</span> <span class="kw">?&gt;</span><span class="ot">,</span> <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">foreach</span><span class="ot">:</span> <span class="kw">?&gt;</span> ... <span class="op">&lt;</span><span class="ot">?</span>php <span class="cf">endforeach</span><span class="ot">;</span> <span class="kw">?&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span> <span class="kw">include</span>(<span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/partials/messages.php&quot;</span>)<span class="ot">;</span> <span class="kw">include</span>(<span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/partials/footer.php&quot;</span>)<span class="ot">;</span></span></code></pre></div>
+<ul>
+<li><strong>Syntax:</strong> <code>&lt;?= $value ?&gt;</code> echo ·
+<code>if: / endif;</code> · <code>foreach: / endforeach;</code> · ·
+<code>??</code></li>
+<li><strong>Recommended folders:</strong> <code>model/</code> (classes)
+· <code>utils/</code> (init, database, helpers) · <code>partials/</code>
+(header, messages, footer) · <code>data/database.sqlite</code> ·
+<code>scripts/</code> · <code>_setup-database.php</code></li>
+</ul>
+<h2 id="2-init-script">2. Init script</h2>
+<p>Included first on <strong>every</strong> page, so each page starts
+with the same ready environment:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">// Development settings</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ini_set</span>(<span class="st">&quot;display_errors&quot;</span><span class="ot">,</span> <span class="st">&quot;on&quot;</span>)<span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">error_reporting</span>(<span class="cn">E_ALL</span>)<span class="ot">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Root path constant</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="cn">ROOT</span> <span class="op">=</span> <span class="cn">__DIR__</span> <span class="op">.</span> <span class="st">&quot;/..&quot;</span><span class="ot">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Include model files</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/model/user.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Include helpers</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/utils/helpers.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/utils/database.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">// Start session, declare global variables, handle flash messages</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">session_start</span>()<span class="ot">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="va">$inputs</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="va">$errors</span> <span class="op">=</span> <span class="va">$_SESSION</span>[<span class="st">&quot;errors&quot;</span>] <span class="op">??</span> []<span class="ot">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="va">$messages</span> <span class="op">=</span> <span class="va">$_SESSION</span>[<span class="st">&quot;messages&quot;</span>] <span class="op">??</span> []<span class="ot">;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="kw">unset</span>(<span class="va">$_SESSION</span>[<span class="st">&quot;errors&quot;</span>]<span class="ot">,</span> <span class="va">$_SESSION</span>[<span class="st">&quot;messages&quot;</span>])<span class="ot">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">// Store name of the current script for the menu</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="va">$page</span> <span class="op">=</span> <span class="fu">basename</span>(<span class="va">$_SERVER</span>[<span class="st">&quot;SCRIPT_FILENAME&quot;</span>])<span class="ot">;</span></span></code></pre></div>
+<h2 id="3-input--output">3. Input / Output</h2>
+<h3 id="input-sources">Input sources</h3>
+<ul>
+<li><strong>GET</strong> (search, filters, ids in the URL):
+<ul>
+<li>read: <code>$_GET[&quot;x&quot;]</code> · form: <code>method=&quot;get&quot;</code> ·
+link: <code>page.php?x=1</code></li>
+<li><code>isset($_GET[&quot;x&quot;])</code> first</li>
+</ul></li>
+<li><strong>POST</strong> (forms that change data):
+<ul>
+<li>read: <code>$_POST[&quot;x&quot;]</code> · form:
+<code>method=&quot;post&quot;</code></li>
+<li><code>isset($_POST[&quot;x&quot;])</code> first, or
+<code>keys_exist($_POST, [...])</code> (<a href="utils/helpers.php">utils/helpers.php</a>) /
+<code>isset($_POST[&quot;a&quot;], $_POST[&quot;b&quot;])</code> for several keys</li>
+</ul></li>
+<li><strong>JSON body</strong> (<code>fetch</code> with a body):
+<ul>
+<li>read: <code>read_json_body()</code> (wraps
+<code>file_get_contents(&quot;php://input&quot;)</code> +
+<code>json_decode</code>)</li>
+<li>returns <code>NULL</code> on an empty or invalid body, so
+<code>isset($body[&quot;x&quot;])</code> first</li>
+<li><code>$_POST</code> stays empty for JSON bodies</li>
+</ul></li>
+<li><strong>Request method</strong> (which action was requested):
+<ul>
+<li>read: <code>$_SERVER[&quot;REQUEST_METHOD&quot;]</code> → <code>&quot;GET&quot;</code>,
+<code>&quot;POST&quot;</code>, <code>&quot;DELETE&quot;</code>, ...</li>
+<li>an HTML form only sends GET or POST, other methods come from
+<code>fetch</code></li>
+<li>answer a wrong method with <code>send_json([...], 405)</code></li>
+</ul></li>
+<li><strong>Also available:</strong> <code>$_SESSION[&quot;x&quot;]</code> (login
+state, flash messages), <code>$_SERVER[&quot;SCRIPT_FILENAME&quot;]</code>
+(current page)</li>
+</ul>
+<h3 id="input-processing">Input processing</h3>
+<p><strong>Sanitize into <code>$inputs[]</code>, never use raw
+<code>$_GET</code>/<code>$_POST</code> later:</strong></p>
+<ul>
+<li>IDs/numbers → <code>(int)$_GET[&quot;id&quot;]</code> (non-numeric becomes
+<code>0</code>, so <code>=== 0</code> doubles as a validity check)</li>
+<li>Text → <code>trim()</code>; passwords are <strong>never</strong>
+trimmed or escaped</li>
+<li>Whitelist enums →
+<code>in_array($currency, [&quot;HUF&quot;,&quot;USD&quot;,&quot;EUR&quot;])</code>, otherwise
+<code>NULL</code></li>
+<li><strong>Escape strings with
+<code>htmlspecialchars($text)</code></strong></li>
+</ul>
+<p><strong>Validate inputs based on preconditions:</strong></p>
+<ul>
+<li>Push messages to <code>$errors[]</code></li>
+<li>Check <code>count($errors) === 0</code> before the DB write</li>
+<li><strong>Always validate server-side.</strong> HTML
+<code>required</code>/<code>minlength</code> is only a convenience.</li>
+</ul>
+<h3 id="output">Output</h3>
+<ul>
+<li><strong>HTML page:</strong> <code>&lt;?= $value ?&gt;</code> prints
+the value as it is, so it must already be escaped (see Input
+processing).</li>
+<li><strong>Redirect:</strong> <code>redirect(&quot;page.php&quot;)</code> after a
+successful action, with a flash message (see Flash messages).</li>
+<li><strong>JSON response:</strong>
+<code>send_json($data, $status)</code>, see JSON endpoint.</li>
+</ul>
+<h2 id="4-database-pdo--sqlite">4. Database (PDO + SQLite)</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Connect to database (in init.php)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">$database</span> <span class="op">=</span> <span class="kw">new</span> <span class="bu">PDO</span>(<span class="st">&quot;sqlite:&quot;</span> <span class="op">.</span> <span class="cn">ROOT</span> <span class="op">.</span> <span class="st">&quot;/data/database.sqlite&quot;</span>)<span class="ot">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">$database</span>-&gt;setAttribute(<span class="bu">PDO</span>::<span class="cn">ATTR_ERRMODE</span><span class="ot">,</span> <span class="bu">PDO</span>::<span class="cn">ERRMODE_EXCEPTION</span>)<span class="ot">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Prepare with placeholders (:name or ?), then execute</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span> <span class="op">=</span> <span class="va">$database</span>-&gt;prepare(<span class="st">&quot;SELECT * FROM `users` WHERE `email` = :email&quot;</span>)<span class="ot">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span>-&gt;execute([<span class="st">&quot;email&quot;</span> =&gt; <span class="va">$inputs</span>[<span class="st">&quot;email&quot;</span>]])<span class="ot">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Return array of objects</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="va">$users</span> <span class="op">=</span> <span class="va">$statement</span>-&gt;fetchAll(<span class="bu">PDO</span>::<span class="cn">FETCH_CLASS</span><span class="ot">,</span> <span class="st">&quot;User&quot;</span>)<span class="ot">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">// Get first row or NULL</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="va">$firstUser</span> <span class="op">=</span> <span class="va">$users</span>[<span class="dv">0</span>] <span class="op">??</span> <span class="kw">NULL</span><span class="ot">;</span></span></code></pre></div>
+<p>Check the result of a write, or count rows:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// UPDATE / DELETE: number of affected rows, 0 means nothing matched (e.g. 404)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span> <span class="op">=</span> <span class="va">$database</span>-&gt;prepare(<span class="st">&quot;DELETE FROM `transactions` WHERE `id` = :id&quot;</span>)<span class="ot">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span>-&gt;execute([<span class="st">&quot;id&quot;</span> =&gt; <span class="va">$inputs</span>[<span class="st">&quot;id&quot;</span>]])<span class="ot">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$statement</span>-&gt;rowCount() <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">$errors</span>[] <span class="op">=</span> <span class="st">&quot;Transaction not found.&quot;</span><span class="ot">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">// INSERT: id of the newly created row</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span> <span class="op">=</span> <span class="va">$database</span>-&gt;prepare(<span class="st">&quot;INSERT INTO `posts` (`title`, `text`) VALUES (:title, :text)&quot;</span>)<span class="ot">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span>-&gt;execute([<span class="st">&quot;title&quot;</span> =&gt; <span class="va">$inputs</span>[<span class="st">&quot;title&quot;</span>]<span class="ot">,</span> <span class="st">&quot;text&quot;</span> =&gt; <span class="va">$inputs</span>[<span class="st">&quot;text&quot;</span>]])<span class="ot">;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="va">$newPostId</span> <span class="op">=</span> <span class="va">$database</span>-&gt;lastInsertId()<span class="ot">;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">// SELECT COUNT(*): a single value, read with fetchColumn()</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span> <span class="op">=</span> <span class="va">$database</span>-&gt;prepare(<span class="st">&quot;SELECT COUNT(*) FROM `users` WHERE `email` = :email&quot;</span>)<span class="ot">;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span>-&gt;execute([<span class="st">&quot;email&quot;</span> =&gt; <span class="va">$inputs</span>[<span class="st">&quot;email&quot;</span>]])<span class="ot">;</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$statement</span>-&gt;fetchColumn() <span class="op">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="va">$errors</span>[] <span class="op">=</span> <span class="st">&quot;This email address is already registered.&quot;</span><span class="ot">;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><code>rowCount()</code> is for
+<code>UPDATE</code>/<code>DELETE</code>, don&#39;t rely on it for
+<code>SELECT</code>.</li>
+<li>With <code>ERRMODE_EXCEPTION</code> a failed query throws, so a
+finished <code>execute()</code> means the query ran. Check
+<code>rowCount()</code> only to see whether any row was affected.</li>
+</ul>
+<h3 id="important-practices">Important practices</h3>
+<ul>
+<li><strong>Always use prepared statements.</strong> Never concatenate
+user input into SQL.</li>
+<li><code>FETCH_CLASS</code>: public property names must match column
+names. Setter hooks or the constructor can transform values.</li>
+<li>Load lists <strong>after</strong> the INSERT in the same request, so
+the new row shows up.</li>
+<li>Relations: foreign key column (<code>creditcard_id</code>), join
+table (<code>course_completion</code>), or a CSV column
+(<code>permissions = &#39;view_list,new_post&#39;</code> →
+<code>explode(&quot;,&quot;)</code>).</li>
+</ul>
+<h3 id="setup-script">Setup script</h3>
+<p>A separate page (e.g. <code>_setup-database.php</code>) that creates
+the tables and seed data. Open it once in the browser.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="st">&quot;utils/init.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">header</span>(<span class="st">&quot;Content-Type: text/plain&quot;</span>)<span class="ot">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Create the table only if it does not exist yet</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="va">$database</span>-&gt;query(<span class="st">&quot;CREATE TABLE IF NOT EXISTS `users` (</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">  `id`       INTEGER PRIMARY KEY AUTOINCREMENT,</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="st">  `email`    TEXT UNIQUE,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="st">  `password` TEXT,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="st">  `role`     TEXT</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="st">)&quot;</span>)<span class="ot">;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Seed data: ignored if the row (same id or unique email) already exists</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="va">$database</span>-&gt;query(<span class="st">&quot;INSERT OR IGNORE INTO `users`</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="st">  (`id`, `email`, `password`, `role`) VALUES</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="st">  (1, &#39;admin@example.com&#39;, &#39;&quot;</span> <span class="op">.</span> <span class="fu">password_hash</span>(<span class="st">&quot;adminpass&quot;</span><span class="ot">,</span> <span class="cn">PASSWORD_DEFAULT</span>) <span class="op">.</span> <span class="st">&quot;&#39;, &#39;admin&#39;)</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span>)<span class="ot">;</span></span></code></pre></div>
+<ul>
+<li><strong>Idempotent:</strong> <code>CREATE TABLE IF NOT EXISTS</code>
++ <code>INSERT OR IGNORE</code>, so it is safe to re-run.</li>
+<li><strong>Columns:</strong>
+<code>id INTEGER PRIMARY KEY AUTOINCREMENT</code>,
+<code>email TEXT UNIQUE</code>.</li>
+<li><strong>Seed passwords</strong> with
+<code>password_hash(&quot;password&quot;, PASSWORD_DEFAULT)</code>, never plain
+text.</li>
+<li><strong>Concatenation:</strong> seeding with string concatenation is
+only acceptable for fixed values written by you, never for user
+input.</li>
+</ul>
+<h2 id="5-auth-sessions-roles">5. Auth, sessions, roles</h2>
+<ul>
+<li><strong>Registration:</strong> Validate → duplicate check →
+<code>password_hash($password, PASSWORD_DEFAULT)</code> → INSERT</li>
+<li><strong>Passwords:</strong> Never store plain text, never
+<code>var_dump</code> a hash.</li>
+<li><strong>Login:</strong> Look up user first, verify password after.
+Never distinguish between invalid username and invalid password.</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Initialize session (in init.php)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">session_start</span>()<span class="ot">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Login: query the user by email (see Database), then verify the password</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> <span class="va">$users</span>[<span class="dv">0</span>] <span class="op">??</span> <span class="kw">NULL</span><span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$user</span> <span class="op">===</span> <span class="kw">NULL</span> <span class="op">||</span> <span class="op">!</span><span class="va">$user</span>-&gt;verifyPassword(<span class="va">$password</span>)) {</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">$errors</span>[] <span class="op">=</span> <span class="st">&quot;Invalid username or password.&quot;</span><span class="ot">;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Save user to session</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="va">$_SESSION</span>[<span class="st">&quot;user&quot;</span>] <span class="op">=</span> <span class="va">$user</span><span class="ot">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  redirect(<span class="st">&quot;index.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">// Logout (or session_destroy())</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="kw">unset</span>(<span class="va">$_SESSION</span>[<span class="st">&quot;user&quot;</span>])<span class="ot">;</span></span></code></pre></div>
+<h3 id="helpers">Helpers</h3>
+<ul>
+<li><p><code>is_logged_in()</code>: checks whether a user is logged
+in</p></li>
+<li><p><code>has_role(&quot;admin&quot;)</code>: checks whether the logged in user
+has a specific role</p></li>
+<li><p><code>has_permission(&quot;new_post&quot;)</code>: checks whether the
+logged in user has a specific permission (permission-list variant of
+<code>has_role</code>)</p></li>
+<li><p><code>require_logged_in()</code>: redirects to the login page
+with an error message if nobody is logged in</p></li>
+<li><p><code>require_role(&quot;admin&quot;)</code>: redirects to the index page
+with an error message if the user does not have the role</p></li>
+<li><p><code>redirect(&quot;index.php&quot;)</code>: sends the browser to another
+page</p></li>
+<li><p><code>keys_exist($_POST, [&quot;email&quot;, &quot;password&quot;])</code>: checks
+that all the keys exist and are not <code>NULL</code></p></li>
+<li><p><code>read_json_body()</code>: returns the decoded JSON request
+body, or <code>NULL</code> if it is empty or invalid</p></li>
+<li><p><code>send_json($data, 404)</code>: sends a JSON response with a
+status code (default <code>200</code>)</p></li>
+<li><p><strong>Guard the page AND hide the UI:</strong>
+<code>require_role(&quot;admin&quot;)</code> at the top, plus
+<code>&lt;?php if (has_role(&quot;admin&quot;)): ?&gt;</code> around the link or
+form. Hiding alone is not security.</p></li>
+<li><p>Also check the role on the POST handler itself (e.g.
+<code>&amp;&amp; has_role(&quot;admin&quot;)</code> on the new-card branch), not
+just on the form.</p></li>
+</ul>
+<h3 id="flash-messages">Flash messages</h3>
+<p>A flash message is stored in the session before a redirect and shown
+(then deleted) on the next page, so it survives the redirect exactly
+once.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Set before redirecting (init.php reads and clears them, see Init script)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="va">$_SESSION</span>[<span class="st">&quot;messages&quot;</span>][] <span class="op">=</span> <span class="st">&quot;Logged out.&quot;</span><span class="ot">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>redirect(<span class="st">&quot;login.php&quot;</span>)<span class="ot">;</span></span></code></pre></div>
+<h2 id="6-language-features-and-useful-hints">6. Language features and
+useful hints</h2>
+<h3 id="language-features">Language features</h3>
+<ul>
+<li><strong>Model:</strong> plain class with public properties matching
+columns, plus small behaviour methods (<code>getAmount()</code>,
+<code>verifyPassword()</code>, <code>hasPermission()</code>).</li>
+<li><strong>Callbacks</strong> (anonymous functions) need
+<code>use</code> or an arrow function to see outer variables:
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">array_filter</span>(<span class="va">$items</span><span class="ot">,</span> <span class="kw">function</span> (<span class="va">$item</span>) <span class="kw">use</span> (<span class="va">$inputs</span>) { ... })</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">fn</span>(<span class="va">$item</span>) =&gt; ...</span></code></pre></div></li>
+</ul>
+<h3 id="useful-hints">Useful hints</h3>
+<ul>
+<li>Use <code>array_column($objects, &quot;id&quot;)</code> +
+<code>in_array</code> → check an id exists</li>
+<li>Use <code>===</code> and <code>!==</code> instead of <code>==</code>
+and <code>!=</code></li>
+<li>Use <code>??</code> for defaults
+(<code>$inputs[&quot;x&quot;] ?? &quot;&quot;</code>)</li>
+<li>Use <code>count($errors) === 0</code> or <code>empty($errors)</code>
+to check for errors</li>
+</ul>
+<h2 id="7-forms--patterns">7. Forms &amp; patterns</h2>
+<p>When one page contains several forms, give each a hidden field such
+as
+<code>&lt;input type=&quot;hidden&quot; name=&quot;action&quot; value=&quot;new-card&quot;&gt;</code>
+and branch on it with
+<code>if ($inputs[&quot;action&quot;] === &quot;new-card&quot;)</code>. This way the page
+knows which form was submitted and only validates and saves that
+one.</p>
+<p>In a <code>&lt;select&gt;</code>, mark the current choice with
+<code>selected</code>.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>option</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  value<span class="op">=</span><span class="st">&quot;&lt;?= </span><span class="va">$creditCard</span>-&gt;id<span class="st"> ?&gt;&quot;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">&lt;</span><span class="ot">?</span><span class="op">=</span> <span class="va">$isSelected</span> <span class="ot">?</span> <span class="st">&quot;selected&quot;</span> <span class="ot">:</span> <span class="st">&quot;&quot;</span> <span class="kw">?&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;</span></span></code></pre></div>
+<p>Use a <strong>GET</strong> form for searching and filtering, and fill
+the field back in with the submitted value.</p>
+<p>Use <strong>POST</strong> for anything that creates, updates or
+deletes data, or <code>fetch</code> with the appropriate HTTP method
+(<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) when the page
+talks to a JSON endpoint.</p>
+<h3 id="json-endpoint-fetch">JSON endpoint (fetch)</h3>
+<p>Used when JavaScript calls the server without reloading the page,
+e.g. deleting a table row. The PHP side answers with JSON and a status
+code instead of HTML.</p>
+<h4 id="php-side">PHP side</h4>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span>(<span class="st">&quot;utils/init.php&quot;</span>)<span class="ot">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>require_role(<span class="st">&quot;admin&quot;</span>)<span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Check request method is valid</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$_SERVER</span>[<span class="st">&quot;REQUEST_METHOD&quot;</span>] <span class="op">!==</span> <span class="st">&quot;DELETE&quot;</span>) {</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  send_json([<span class="st">&quot;success&quot;</span> =&gt; <span class="kw">FALSE</span><span class="ot">,</span> <span class="st">&quot;error&quot;</span> =&gt; <span class="st">&quot;method not allowed&quot;</span>]<span class="ot">,</span> <span class="dv">405</span>)<span class="ot">;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Decoded JSON request body (an array), or NULL if it is empty or invalid</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="va">$body</span> <span class="op">=</span> read_json_body()<span class="ot">;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Missing or invalid input: 400</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="op">!</span><span class="kw">isset</span>(<span class="va">$body</span>[<span class="st">&quot;transactionId&quot;</span>])) {</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  send_json([<span class="st">&quot;success&quot;</span> =&gt; <span class="kw">FALSE</span><span class="ot">,</span> <span class="st">&quot;error&quot;</span> =&gt; <span class="st">&quot;transactionId is missing&quot;</span>]<span class="ot">,</span> <span class="dv">400</span>)<span class="ot">;</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co">// Input is ok, do the work</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span> <span class="op">=</span> <span class="va">$database</span>-&gt;prepare(<span class="co">/* ... */</span>)<span class="ot">;</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="va">$statement</span>-&gt;execute(<span class="co">/* ... */</span>)<span class="ot">;</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co">// Nothing deleted: 404, otherwise 200</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$statement</span>-&gt;rowCount() <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>  send_json([<span class="st">&quot;success&quot;</span> =&gt; <span class="kw">FALSE</span><span class="ot">,</span> <span class="st">&quot;error&quot;</span> =&gt; <span class="st">&quot;transaction not found&quot;</span>]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>send_json([<span class="st">&quot;success&quot;</span> =&gt; <span class="kw">TRUE</span>])<span class="ot">;</span></span></code></pre></div>
+<ul>
+<li><code>send_json()</code> sets the status code and
+<code>Content-Type</code>, prints the JSON and stops the script, so no
+code runs after a response.</li>
+<li>Status codes: <code>405</code> wrong method · <code>400</code> bad
+input · <code>404</code> not found · <code>200</code> success.</li>
+</ul>
+<h4 id="js-side">JS side</h4>
+<p>You can use data attributes to indicate actions for buttons and store
+IDs on HTML elements for the <code>fetch</code> request.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Event delegation</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(parentSelector)<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;click&quot;</span><span class="op">,</span> handleActionClick)<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Event handler - must be async to use `await`</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">handleActionClick</span>(<span class="bu">event</span>) {</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Ignore clicks on anything else than the expected button</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="bu">event</span><span class="op">.</span><span class="at">target</span><span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">action</span> <span class="op">!==</span> actionName) {</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(<span class="st">&quot;endpoint.php&quot;</span><span class="op">,</span> {</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">method</span><span class="op">:</span> <span class="st">&quot;DELETE&quot;</span><span class="op">,</span> <span class="co">// HTTP method to use</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">body</span><span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(payload) <span class="co">// The JSON data to send</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Update the page only if the server confirmed</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (response<span class="op">.</span><span class="at">ok</span>) {</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Read the response JSON if the endpoint returns data</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> responseData <span class="op">=</span> <span class="cf">await</span> response<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* update the DOM according to the changes - insert, delete, modify */</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li>Pass data from PHP to JS through <code>data-*</code> attributes,
+e.g. a delete button:
+<code>&lt;button data-action=&quot;delete&quot; data-id=&quot;&lt;?= $transaction-&gt;id ?&gt;&quot;&gt;</code>.</li>
+<li>Do not write <code>!event.target.dataset.action === &quot;delete&quot;</code>:
+<code>!</code> binds first, so the condition is always false.</li>
+</ul>
+</body>
+</html>
